@@ -1,0 +1,7 @@
+{
+  "appId": "com.tatlidil.spoton",
+  "appName": "Spot On",
+  "webDir": "dist",
+  "backgroundColor": "#FFF5E6",
+  "ios": { "contentInset": "never", "scrollEnabled": false, "limitsNavigationsToAppBoundDomains": false }
+}

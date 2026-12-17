@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spot On! art gallery</title>
+    <style>
+      @font-face {
+        font-family: 'Fredoka';
+        src: url('/fonts/fredoka-latin.woff2') format('woff2');
+        font-weight: 300 700;
+        font-display: block;
+      }
+      html, body { margin: 0; background: #FFF5E6; color: #2A1F3D; font-family: 'Fredoka', system-ui, sans-serif; }
+      canvas { display: block; }
+      h2 { margin: 18px 24px 0; font-weight: 600; font-size: 22px; }
+    </style>
+  </head>
+  <body>
+    <h2>Spot — moods (320 · 120 · 40)</h2>
+    <canvas id="moods"></canvas>
+    <h2>Spot — small sizes on cards</h2>
+    <canvas id="small"></canvas>
+    <h2>Challenge icons (192 · 96 · 48)</h2>
+    <canvas id="icons"></canvas>
+    <script type="module" src="/tools/art/gallery.ts"></script>
+  </body>
+</html>

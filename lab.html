@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Spot On — challenge lab</title>
+  <style>
+    @font-face { font-family: 'Fredoka'; src: url('/fonts/fredoka-latin.woff2') format('woff2'); font-weight: 300 700; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #FFF5E6; font-family: 'Fredoka', system-ui; touch-action: none; user-select: none; -webkit-user-select: none; }
+    canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+    #bar { position: fixed; left: 0; right: 0; top: 0; padding: 14px 16px; text-align: center; color: #2A1F3D; pointer-events: none; }
+    #bar h1 { margin: 0; font-size: 26px; font-weight: 700; } #bar p { margin: 4px 0 0; font-size: 16px; opacity: .7; }
+    #res { position: fixed; left: 12px; right: 12px; bottom: 16px; padding: 14px; border-radius: 18px; background: #fff; border: 3px solid #2A1F3D; text-align: center; font-size: 22px; display: none; }
+    #tools { position: fixed; right: 8px; top: 90px; display: flex; flex-direction: column; gap: 6px; z-index: 5; }
+    #tools button { font: 600 13px 'Fredoka'; border: 2px solid #2A1F3D; border-radius: 10px; background: #fff; padding: 6px 8px; }
+    #intro { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(42,31,61,.35); font-size: 28px; color: #fff; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div id="bar"><h1 id="title"></h1><p id="prompt"></p></div>
+  <div id="intro">Tap to start</div>
+  <div id="res"></div>
+  <div id="tools"><button id="retry">retry</button><button id="next">new seed</button><select id="pick"></select></div>
+  <script type="module" src="/tools/lab/lab.ts"></script>
+</body>
+</html>

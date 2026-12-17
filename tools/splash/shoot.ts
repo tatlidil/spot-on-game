@@ -1,0 +1,13 @@
+import puppeteer from 'puppeteer-core';
+import { copyFileSync } from 'node:fs';
+const browser = await puppeteer.launch({ executablePath: (process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'), headless: true });
+const page = await browser.newPage();
+await page.setViewport({ width: 2732, height: 2732, deviceScaleFactor: 1 });
+await page.goto('http://localhost:5410/splash.html', { waitUntil: 'networkidle0' });
+await page.waitForFunction(() => (window as any).__done);
+const el = await page.$('#c');
+const dir = 'ios/App/App/Assets.xcassets/Splash.imageset';
+await el!.screenshot({ path: `${dir}/splash-2732x2732.png` });
+for (const n of ['1', '2']) copyFileSync(`${dir}/splash-2732x2732.png`, `${dir}/splash-2732x2732-${n}.png`);
+await browser.close();
+console.log('splash done');
